@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выбор</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4d6d, #7b2ff7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 0 45px rgba(0,0,0,0.6);
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 15px 35px;
+      margin: 10px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: bold;
+    }
+
+    .yes {
+      background: #00ff88;
+    }
+
+    .no {
+      background: #ff2d55;
+      color: white;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      animation: pop 0.6s ease;
+    }
+
+    #result img {
+      width: 280px;
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 30px white;
+    }
+
+    .text {
+      font-size: 26px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0); }
+      25% { transform: translate(8px, -8px); }
+      50% { transform: translate(-8px, 8px); }
+      75% { transform: translate(8px, 8px); }
+      100% { transform: translate(0); }
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 24px;
+      animation: fall 3s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Ты любишь меня?</h1>
+
+    <button class="yes" onclick="showResult()">ДА</button>
+    <button class="no" id="noBtn" onclick="moveNo()">НЕТ</button>
+
+    <div id="result">
+      <img src="photo.jpg" alt="photo">
+      <div class="text">Ахах, я так и знал ❤️</div>
+    </div>
+  </div>
+
+  <audio id="music" src="music.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    function showResult() {
+      const result = document.getElementById("result");
+      const music = document.getElementById("music");
+
+      result.style.display = "block";
+
+      music.volume = 1.0;
+      music.currentTime = 0;
+      music.play();
+
+      document.body.classList.add("shake");
+      setTimeout(() => {
+        document.body.classList.remove("shake");
+      }, 500);
+
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200, 100, 300]);
+      }
+
+      for (let i = 0; i < 35; i++) {
+        createHeart();
+      }
+    }
+
+    function moveNo() {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+
+      if (navigator.vibrate) {
+        navigator.vibrate(100);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 25 + 20 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
